@@ -1,5 +1,5 @@
-const defaultPhone = "+18509003867";
-const defaultPhoneDisplay = "(850) 900-DUMP";
+const defaultPhone = "+18509903867";
+const defaultPhoneDisplay = "850-990-DUMP";
 
 /**
  * Business contact details live here so every text and call action stays in sync.
