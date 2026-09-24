@@ -130,7 +130,7 @@ function Field({
 export function QuoteForm() {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submissionState, setSubmissionState] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const minDate = useMemo(() => new Date().toISOString().split("T")[0], []);
 
@@ -142,19 +142,36 @@ export function QuoteForm() {
 
     setValues((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
+    setSubmissionState("idle");
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validateQuoteForm(values);
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
-      setSubmitted(false);
+      setSubmissionState("idle");
       return;
     }
 
-    setSubmitted(true);
+    setSubmissionState("submitting");
+
+    try {
+      const response = await fetch("/api/quote-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      if (!response.ok) {
+        throw new Error("Quote request could not be sent.");
+      }
+
+      setSubmissionState("success");
+    } catch {
+      setSubmissionState("error");
+    }
   }
 
   return (
@@ -181,7 +198,7 @@ export function QuoteForm() {
           </p>
         </div>
       </div>
-      <form className="mt-8 grid gap-5 md:grid-cols-2" onSubmit={handleSubmit} noValidate>
+      <form className="mt-8 grid gap-5 md:grid-cols-2" onSubmit={handleSubmit} noValidate aria-busy={submissionState === "submitting"}>
         <Field
           label="First name"
           name="firstName"
@@ -296,15 +313,20 @@ export function QuoteForm() {
         <div className="md:col-span-2">
           <button
             type="submit"
+            disabled={submissionState === "submitting"}
             className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand-green px-6 py-3 text-sm font-semibold tracking-wide text-brand-navy hover:bg-brand-green/90 focus-visible:ring-2 focus-visible:ring-brand-green"
           >
-            Get My Quote
+            {submissionState === "submitting" ? "Sending..." : "Get My Quote"}
           </button>
         </div>
-        {submitted ? (
+        {submissionState === "success" ? (
           <p className="md:col-span-2 rounded-md border border-brand-green/30 bg-brand-green/10 px-4 py-3 text-sm text-brand-navy">
-            Quote request captured in the UI layer. Connect this form to your preferred email or
-            CRM workflow when ready.
+            Thanks — your quote request has been sent. We&apos;ll follow up shortly.
+          </p>
+        ) : null}
+        {submissionState === "error" ? (
+          <p className="md:col-span-2 rounded-md border border-red-700/30 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+            Something went wrong sending your request. Please try again or text us at {siteConfig.phoneDisplay}.
           </p>
         ) : null}
       </form>

@@ -15,6 +15,9 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     path: "/",
   }),
+  icons: {
+    icon: "/prosite-icon.png",
+  },
 };
 
 export default function RootLayout({
