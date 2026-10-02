@@ -90,7 +90,7 @@ export const dumpsterPricing: DumpsterPricing[] = [
       { label: "7 Days", cardTitle: "7 Day Rental", price: "$495" },
       { label: "Up to 30 Days", cardTitle: "Up to 30 Day Rental", price: "$595" },
     ],
-    includedTonnage: "Up to 4 tons included",
+    includedTonnage: "Up to 3 tons included",
   },
   {
     size: "20 Yard Dumpster",
@@ -99,7 +99,7 @@ export const dumpsterPricing: DumpsterPricing[] = [
       { label: "7 Days", cardTitle: "7 Day Rental", price: "$555" },
       { label: "Up to 30 Days", cardTitle: "Up to 30 Day Rental", price: "$665" },
     ],
-    includedTonnage: "Up to 5 tons included",
+    includedTonnage: "Up to 4 tons included",
   },
 ];
 
