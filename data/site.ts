@@ -10,6 +10,7 @@ export type DumpsterPricing = {
     cardTitle: string;
     price: string;
   }>;
+  swapPrice: string;
   includedTonnage: string;
 };
 
@@ -47,13 +48,13 @@ export const dumpsterRentalOptions = [
     href: "/dumpster-rentals/15-yard",
     size: "15 Yard Dumpster",
     description: "A practical option for cleanouts, smaller renovations, and project debris.",
-    pricing: ["1–3 Days: $455", "7 Days: $495", "Up to 30 Days: $595"],
+    pricing: ["Up to 7 Days: $495", "Up to 30 Days: $575 initial drop", "30-Day Plan: $485 per additional swap"],
   },
   {
     href: "/dumpster-rentals/20-yard",
     size: "20 Yard Dumpster",
     description: "Built for larger cleanouts, roofing, remodeling, and construction debris.",
-    pricing: ["1–3 Days: $525", "7 Days: $555", "Up to 30 Days: $665"],
+    pricing: ["Up to 7 Days: $525", "Up to 30 Days: $615 initial drop", "30-Day Plan: $525 per additional swap"],
   },
   {
     href: "/dumpster-rentals/30-yard",
@@ -86,25 +87,27 @@ export const dumpsterPricing: DumpsterPricing[] = [
   {
     size: "15 Yard Dumpster",
     durations: [
-      { label: "1–3 Days", cardTitle: "1–3 Day Rental", price: "$455" },
-      { label: "7 Days", cardTitle: "7 Day Rental", price: "$495" },
-      { label: "Up to 30 Days", cardTitle: "Up to 30 Day Rental", price: "$595" },
+      { label: "Up to 7 Days", cardTitle: "Up to 7 Day Rental", price: "$495" },
+      { label: "Up to 30 Days", cardTitle: "Up to 30 Day Rental", price: "$575" },
     ],
+    swapPrice: "$485",
     includedTonnage: "Up to 3 tons included",
   },
   {
     size: "20 Yard Dumpster",
     durations: [
-      { label: "1–3 Days", cardTitle: "1–3 Day Rental", price: "$525" },
-      { label: "7 Days", cardTitle: "7 Day Rental", price: "$555" },
-      { label: "Up to 30 Days", cardTitle: "Up to 30 Day Rental", price: "$665" },
+      { label: "Up to 7 Days", cardTitle: "Up to 7 Day Rental", price: "$525" },
+      { label: "Up to 30 Days", cardTitle: "Up to 30 Day Rental", price: "$615" },
     ],
+    swapPrice: "$525",
     includedTonnage: "Up to 4 tons included",
   },
 ];
 
+export const additionalRentalDayRate = "$10/day";
+
 export const includedTonnageNotice =
-  "Need a little more time? Additional rental days are $18/day. Loads exceeding the included weight allowance are charged at $85 per additional ton.";
+  `Need a little more time? Additional rental days are ${additionalRentalDayRate} for all dumpster sizes. Loads exceeding the included weight allowance are charged at $85 per additional ton.`;
 
 export const additionalFees = [
   { label: "Driveway protection boards (pavers/pool decks)", detail: "Included on request, or $25 flat" },
@@ -165,7 +168,12 @@ export const faqs: FAQItem[] = [
   {
     question: "How long can I keep the dumpster?",
     answer:
-      "Published 15-yard and 20-yard rental durations are 1–3 days, 7 days, or up to 30 days. Text us to coordinate a 30-yard dumpster rental.",
+      "15-yard and 20-yard rentals are available for up to 7 days or up to 30 days. Additional rental days are $10/day for all dumpster sizes. Text us to coordinate a 30-yard dumpster rental.",
+  },
+  {
+    question: "How much are the initial drop and additional swaps on the 30-day plan?",
+    answer:
+      "The 15-yard plan costs $575 for the initial drop and $485 per additional swap. The 20-yard plan costs $615 for the initial drop and $525 per additional swap. Additional swaps are part of the existing 30-day plan and do not start a new 30-day rental.",
   },
   {
     question: "What can I put in a dumpster?",
@@ -282,5 +290,5 @@ export const quoteFormOptions = {
     "Landscaping debris",
   ],
   dumpsterSizes: ["Not Sure", "15 Yard", "20 Yard", "30 Yard"],
-  timeframes: ["1–3 days", "7 days", "Up to 30 days"],
+  timeframes: ["Up to 7 days", "Up to 30 days"],
 };

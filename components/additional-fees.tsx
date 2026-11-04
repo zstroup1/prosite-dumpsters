@@ -1,4 +1,4 @@
-import { additionalFees } from "@/data/site";
+import { additionalFees, dumpsterPricing } from "@/data/site";
 
 export function AdditionalFees() {
   return (
@@ -18,15 +18,14 @@ export function AdditionalFees() {
             </article>
           ))}
           <article className="rounded-md border border-brand-sand bg-white p-5 md:col-span-2 xl:col-span-3">
-            <h3 className="text-sm font-semibold leading-6 text-brand-navy">Mid-rental swap/dump</h3>
-            <p className="mt-2 text-sm text-brand-ink/75">Monthly tier only</p>
+            <h3 className="text-sm font-semibold leading-6 text-brand-navy">Additional swaps on the 30-day plan</h3>
+            <p className="mt-2 text-sm text-brand-ink/75">Each swap is part of the existing plan and does not start a new 30-day rental.</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <p className="rounded-sm bg-brand-mist px-4 py-3 text-sm font-semibold text-brand-navy">
-                15 Yard: $150 per swap
-              </p>
-              <p className="rounded-sm bg-brand-mist px-4 py-3 text-sm font-semibold text-brand-navy">
-                20 Yard: $175 per swap
-              </p>
+              {dumpsterPricing.map((dumpster) => (
+                <p key={dumpster.size} className="rounded-sm bg-brand-mist px-4 py-3 text-sm font-semibold text-brand-navy">
+                  {dumpster.size.replace(" Dumpster", "")}: {dumpster.swapPrice} per additional swap
+                </p>
+              ))}
             </div>
           </article>
         </div>

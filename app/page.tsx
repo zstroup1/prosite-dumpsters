@@ -16,12 +16,11 @@ import {
   valueProps,
   whyProsite,
 } from "@/data/site";
-import { buildLocalBusinessJsonLd, buildServiceJsonLd } from "@/lib/seo";
+import { buildServiceJsonLd } from "@/lib/seo";
 
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={buildLocalBusinessJsonLd()} />
       <JsonLd
         data={buildServiceJsonLd(
           "Dumpster Rental",

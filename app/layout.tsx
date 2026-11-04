@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/footer";
 import { MobileContactBar } from "@/components/mobile-contact-bar";
 import { Navbar } from "@/components/navbar";
-import { buildMetadata } from "@/lib/seo";
+import { buildLocalBusinessJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
@@ -28,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <JsonLd data={buildLocalBusinessJsonLd()} />
         <Navbar />
         <div className="pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-0">
           <main>{children}</main>

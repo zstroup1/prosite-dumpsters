@@ -51,6 +51,12 @@ export function buildLocalBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": `${siteConfig.siteUrl}/#business`,
+    telephone: siteConfig.phone,
+    address: {
+      "@type": "PostalAddress",
+      ...siteConfig.address,
+    },
     name: siteConfig.businessName,
     slogan: siteConfig.tagline,
     description: siteConfig.description,
@@ -78,9 +84,7 @@ export function buildServiceJsonLd(name: string, description: string, areaServed
     name,
     serviceType: name,
     provider: {
-      "@type": "LocalBusiness",
-      name: siteConfig.businessName,
-      url: siteConfig.siteUrl,
+      "@id": `${siteConfig.siteUrl}/#business`,
     },
     description,
     areaServed,

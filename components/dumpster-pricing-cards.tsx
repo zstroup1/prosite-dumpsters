@@ -1,4 +1,4 @@
-import { dumpsterPricing, includedTonnageNotice } from "@/data/site";
+import { additionalRentalDayRate, dumpsterPricing, includedTonnageNotice } from "@/data/site";
 import { smsHref } from "@/lib/site";
 
 import { ButtonLink } from "./button-link";
@@ -42,11 +42,16 @@ export function DumpsterPricingCards({ sizes, showGroupHeading = true }: Dumpste
                     <div className="grid bg-brand-mist lg:grid-cols-[minmax(0,1fr)_auto] lg:items-stretch">
                       <div className="flex flex-col justify-center px-5 py-4 text-center lg:px-6 lg:py-3 lg:text-left">
                         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-ink/65">
-                          Rental price
+                          {duration.label === "Up to 30 Days" ? "Initial drop price" : "Rental price"}
                         </p>
                         <p className="mt-0.5 font-heading text-4xl font-normal leading-none tracking-[0.04em] text-brand-navy sm:text-5xl lg:text-5xl">
                           {duration.price}
                         </p>
+                        {duration.label === "Up to 30 Days" ? (
+                          <p className="mt-2 text-sm font-semibold text-brand-navy">
+                            Additional swaps: {dumpster.swapPrice} per swap on this 30-day plan
+                          </p>
+                        ) : null}
                       </div>
                       <div className="flex items-center justify-center border-t border-brand-sand px-5 py-4 lg:border-l lg:border-t-0 lg:px-6 lg:py-3">
                         <ButtonLink href={smsHref(smsMessage)} className="min-h-11 w-full px-5 text-sm lg:w-52">
@@ -58,7 +63,7 @@ export function DumpsterPricingCards({ sizes, showGroupHeading = true }: Dumpste
                       <Detail label="Dumpster Size" value={dumpsterSize} />
                       <Detail label="Rental Time" value={duration.label} />
                       <Detail label="Included Tonnage" value={dumpster.includedTonnage} />
-                      <Detail label="Additional Days" value="$18/day" />
+                      <Detail label="Additional Days" value={additionalRentalDayRate} />
                       <Detail label="Extra Weight" value="$85/ton" />
                     </dl>
                   </article>

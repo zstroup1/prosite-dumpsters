@@ -8,6 +8,13 @@ const defaultPhoneDisplay = "850-990-DUMP";
 export const siteConfig = {
   businessName: "ProSite Dumpsters",
   shortName: "ProSite",
+  address: {
+    streetAddress: "38 Loral Road, Suite 2",
+    addressLocality: "Santa Rosa Beach",
+    addressRegion: "FL",
+    postalCode: "32439",
+    addressCountry: "US",
+  },
   phone: process.env.NEXT_PUBLIC_PROSITE_PHONE ?? defaultPhone,
   phoneDisplay: process.env.NEXT_PUBLIC_PROSITE_PHONE_DISPLAY ?? defaultPhoneDisplay,
   smsMessage: "Hi ProSite, I need a dumpster. My delivery address is: ",
@@ -26,4 +33,10 @@ export function smsHref(message: string = siteConfig.smsMessage) {
 
 export function telHref() {
   return `tel:${siteConfig.phone}`;
+}
+
+export function mapsHref() {
+  const address = siteConfig.address;
+  const query = `${address.streetAddress}, ${address.addressLocality}, ${address.addressRegion} ${address.postalCode}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

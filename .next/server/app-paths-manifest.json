@@ -1,4 +1,6 @@
 {
   "/page": "app/page.js",
-  "/dumpster-rentals/20-yard/page": "app/dumpster-rentals/20-yard/page.js"
+  "/dumpster-rentals/20-yard/page": "app/dumpster-rentals/20-yard/page.js",
+  "/about/page": "app/about/page.js",
+  "/contact/page": "app/contact/page.js"
 }

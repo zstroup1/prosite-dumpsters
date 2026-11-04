@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { BusinessAddress } from "@/components/business-address";
 import { navItems, serviceAreas } from "@/data/site";
 import { siteConfig, smsHref, telHref } from "@/lib/site";
 
@@ -45,6 +46,9 @@ export function Footer() {
             <a href={telHref()} className="mt-2 block text-brand-ink/80 hover:text-brand-navy">
               Call ProSite
             </a>
+            <div className="mt-3">
+              <BusinessAddress />
+            </div>
           </div>
         </div>
         <div>

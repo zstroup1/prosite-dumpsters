@@ -1,3 +1,5 @@
+import { BusinessAddress } from "@/components/business-address";
+import { siteConfig, telHref } from "@/lib/site";
 import { PageHero } from "@/components/page-hero";
 import { QuoteForm } from "@/components/quote-form";
 import { SectionHeading } from "@/components/section-heading";
@@ -22,6 +24,15 @@ export default function ContactPage() {
       <section className="section-space">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="space-y-6">
+            <div className="card-surface space-y-3 p-6">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-navy">
+                {siteConfig.businessName}
+              </h2>
+              <a href={telHref()} className="block text-sm font-semibold text-brand-navy hover:text-brand-green">
+                {siteConfig.phoneDisplay}
+              </a>
+              <BusinessAddress />
+            </div>
             <SectionHeading
               eyebrow="Service coverage"
               title="Destin to Panama City Beach"
