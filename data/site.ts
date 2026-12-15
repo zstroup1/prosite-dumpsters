@@ -1,3 +1,8 @@
+import { coverageDescription } from "@/lib/service-areas";
+
+export { serviceAreas } from "@/lib/service-areas";
+export type { ServiceArea } from "@/lib/service-areas";
+
 export type NavItem = {
   href: string;
   label: string;
@@ -17,14 +22,6 @@ export type DumpsterPricing = {
 export type FAQItem = {
   question: string;
   answer: string;
-};
-
-export type ServiceArea = {
-  href: string;
-  label: string;
-  title: string;
-  description: string;
-  highlights: string[];
 };
 
 export const navItems: NavItem[] = [
@@ -71,7 +68,7 @@ export const valueProps = [
   },
   {
     title: "Local Service",
-    description: "Focused coverage along the Emerald Coast with route planning built for this corridor.",
+    description: "Dumpster rentals throughout Walton, Okaloosa, and Bay counties, subject to delivery availability.",
   },
   {
     title: "Straightforward Rentals",
@@ -154,7 +151,7 @@ export const projectTypes = [
 export const whyProsite = [
   "Dependable delivery windows that support active jobsites and home projects.",
   "Consistent communication before delivery, during the rental, and at pickup.",
-  "Local route knowledge across Destin, Miramar Beach, Santa Rosa Beach, 30A, and Panama City Beach.",
+  "Service for Freeport, Santa Rosa Beach, and surrounding Northwest Florida communities, subject to availability.",
   "Scheduling that works for homeowners, contractors, and property teams.",
   "Clean, professional equipment backed by the promise: On Site. On Time.",
 ];
@@ -192,46 +189,7 @@ export const faqs: FAQItem[] = [
   },
   {
     question: "What areas do you serve?",
-    answer:
-      "Service is focused on Florida's Emerald Coast corridor from Destin to Panama City Beach, including Miramar Beach, Santa Rosa Beach, and the 30A communities.",
-  },
-];
-
-export const serviceAreas: ServiceArea[] = [
-  {
-    href: "/service-areas/destin-fl",
-    label: "Destin",
-    title: "Dumpster Rental Destin FL",
-    description: "Responsive dumpster rentals for home projects, construction, and cleanups in Destin.",
-    highlights: ["Neighborhood cleanouts", "Renovation debris", "Contractor scheduling"],
-  },
-  {
-    href: "/service-areas/miramar-beach-fl",
-    label: "Miramar Beach",
-    title: "Dumpster Rental Miramar Beach FL",
-    description: "Reliable roll-off containers for residential and commercial work in Miramar Beach.",
-    highlights: ["Vacation property work", "Remodel support", "Fast local coverage"],
-  },
-  {
-    href: "/service-areas/santa-rosa-beach-fl",
-    label: "Santa Rosa Beach",
-    title: "Dumpster Rental Santa Rosa Beach FL",
-    description: "Dumpster rentals for clean, organized projects across Santa Rosa Beach.",
-    highlights: ["Home cleanouts", "Roofing jobs", "Property cleanup logistics"],
-  },
-  {
-    href: "/service-areas/30a-fl",
-    label: "30A",
-    title: "Dumpster Rental 30A FL",
-    description: "Roll-off dumpsters tailored to projects across the 30A communities.",
-    highlights: ["Remodel planning", "Limited-access sites", "Coastal property service"],
-  },
-  {
-    href: "/service-areas/panama-city-beach-fl",
-    label: "Panama City Beach",
-    title: "Dumpster Rental Panama City Beach FL",
-    description: "Dependable dumpster rentals for projects in Panama City Beach and nearby job corridors.",
-    highlights: ["Commercial cleanouts", "Construction support", "Flexible pickup timing"],
+    answer: coverageDescription,
   },
 ];
 
@@ -239,11 +197,11 @@ export const servicePageContent = {
   rentals: {
     title: "Dumpster Rentals Across the Emerald Coast",
     intro:
-      "ProSite Dumpsters provides roll-off dumpster rentals for homeowners, contractors, property managers, and businesses working between Destin and Panama City Beach.",
+      "ProSite Dumpsters provides roll-off dumpster rentals for homeowners, contractors, property managers, and businesses throughout Walton, Okaloosa, and Bay counties, subject to delivery availability.",
     bullets: [
       "15-yard, 20-yard, and 30-yard options for cleanouts, renovations, and construction debris.",
       "Scheduling built to keep driveways, renovations, and jobsites moving.",
-      "Coverage focused only on the service corridor listed on this site.",
+      coverageDescription,
     ],
   },
   residential: {
@@ -262,7 +220,7 @@ export const servicePageContent = {
       "Construction projects need dependable dumpster service that supports active crews, changing timelines, and coordinated pickups.",
     bullets: [
       "Built for contractors handling demolition, framing, roofing, renovation, and site cleanup.",
-      "Supports repeat job scheduling across the Destin to Panama City Beach corridor.",
+      "Contact us to coordinate repeat job scheduling throughout Walton, Okaloosa, and Bay counties.",
       "Focus on clear communication and efficient placement planning for jobsites.",
     ],
   },

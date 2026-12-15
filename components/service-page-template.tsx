@@ -1,3 +1,4 @@
+import { RentalServiceLinks } from "@/components/rental-service-links";
 import Link from "next/link";
 
 import { serviceAreas } from "@/data/site";
@@ -71,6 +72,7 @@ export function ServicePageTemplate({
         </div>
       </section>
       <CTASection />
+      <RentalServiceLinks />
     </>
   );
 }

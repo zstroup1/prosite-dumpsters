@@ -182,6 +182,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../app/service-areas/freeport-fl/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/service-areas/freeport-fl">> = Specific
+  const handler = {} as typeof import("../../app/service-areas/freeport-fl/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../app/service-areas/miramar-beach-fl/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/service-areas/miramar-beach-fl">> = Specific
@@ -213,6 +222,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends AppPageConfig<"/service-areas/santa-rosa-beach-fl">> = Specific
   const handler = {} as typeof import("../../app/service-areas/santa-rosa-beach-fl/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/service-areas/walton-county-fl/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/service-areas/walton-county-fl">> = Specific
+  const handler = {} as typeof import("../../app/service-areas/walton-county-fl/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

@@ -11,20 +11,20 @@
       "static/chunks/main-app.js",
       "static/chunks/app/page.js"
     ],
-    "/about/page": [
+    "/service-areas/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/about/page.js"
+      "static/chunks/app/service-areas/page.js"
     ],
-    "/contact/page": [
+    "/service-areas/walton-county-fl/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/contact/page.js"
+      "static/chunks/app/service-areas/walton-county-fl/page.js"
     ],
-    "/dumpster-rentals/20-yard/page": [
+    "/construction-dumpster-rental/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/dumpster-rentals/20-yard/page.js"
+      "static/chunks/app/construction-dumpster-rental/page.js"
     ]
   }
 }

@@ -1,3 +1,4 @@
+import { RentalServiceLinks } from "@/components/rental-service-links";
 import type { ServiceArea } from "@/data/site";
 
 import { CTASection } from "./cta-section";
@@ -35,8 +36,9 @@ export function ServiceAreaTemplate({ area }: ServiceAreaTemplateProps) {
               Why local focus matters
             </p>
             <p className="mt-4 text-base leading-8 text-white/85">
-              Limiting coverage to the Destin through Panama City Beach corridor helps keep route
-              planning tighter, communication clearer, and project scheduling more dependable.
+              Share your project address, debris type, and preferred dates. ProSite serves
+              Walton, Okaloosa, and Bay counties, subject to delivery availability and site access.
+              Delivery and pickup details are coordinated for your specific project.
             </p>
           </div>
         </div>
@@ -54,6 +56,7 @@ export function ServiceAreaTemplate({ area }: ServiceAreaTemplateProps) {
         </div>
       </section>
       <CTASection />
+      <RentalServiceLinks currentPath={area.href} />
     </>
   );
 }

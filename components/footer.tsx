@@ -18,8 +18,8 @@ export function Footer() {
             className="h-20 w-auto max-w-full object-contain"
           />
           <p className="mt-4 max-w-md text-sm leading-7 text-brand-ink/80">
-            Premium but approachable dumpster rental service for projects along Florida&apos;s
-            Emerald Coast corridor from Destin to Panama City Beach.
+            Roll-off dumpster rentals for Freeport, Santa Rosa Beach, and Northwest Florida.
+            Serving Walton, Okaloosa, and Bay counties, subject to delivery availability.
           </p>
         </div>
         <div>
@@ -32,6 +32,9 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/commercial-dumpster-rental" className="text-brand-ink/80 hover:text-brand-navy">
+              Commercial Dumpster Rentals
+            </Link>
             <Link href="/privacy-policy" className="text-brand-ink/80 hover:text-brand-navy">
               Privacy Policy
             </Link>

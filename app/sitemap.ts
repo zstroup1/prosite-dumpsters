@@ -24,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return pages.map((path) => ({
     url: absoluteUrl(path),
-    lastModified: "2026-08-29",
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority: path === "/" ? 1 : 0.8,
   }));

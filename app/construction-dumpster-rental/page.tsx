@@ -1,12 +1,13 @@
 import { JsonLd } from "@/components/json-ld";
 import { ServicePageTemplate } from "@/components/service-page-template";
-import { servicePageContent, serviceAreas } from "@/data/site";
+import { servicePageContent } from "@/data/site";
+import { approvedAreaServed } from "@/lib/service-areas";
 import { buildMetadata, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Construction Dumpster Rental Emerald Coast FL | ProSite Dumpsters",
   description:
-    "Construction dumpster rentals for contractors and jobsites across Destin, 30A, and Panama City Beach.",
+    "Construction dumpster rentals for contractors and jobsites in Freeport, Santa Rosa Beach, and Northwest Florida, subject to availability.",
   path: "/construction-dumpster-rental",
 });
 
@@ -16,7 +17,7 @@ export default function ConstructionDumpsterRentalPage() {
   return (
     <>
       <JsonLd
-        data={buildServiceJsonLd(content.title, content.intro, serviceAreas.map((area) => area.label))}
+        data={buildServiceJsonLd(content.title, content.intro, approvedAreaServed)}
       />
       <ServicePageTemplate
         eyebrow="Construction services"

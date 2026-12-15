@@ -1,3 +1,5 @@
+import { approvedServiceMarkets, serviceRegion } from "./service-areas";
+
 const defaultPhone = "+18509903867";
 const defaultPhoneDisplay = "850-990-DUMP";
 
@@ -18,10 +20,10 @@ export const siteConfig = {
   phone: process.env.NEXT_PUBLIC_PROSITE_PHONE ?? defaultPhone,
   phoneDisplay: process.env.NEXT_PUBLIC_PROSITE_PHONE_DISPLAY ?? defaultPhoneDisplay,
   smsMessage: "Hi ProSite, I need a dumpster. My delivery address is: ",
-  serviceAreas: ["Destin", "Miramar Beach", "30A", "Santa Rosa Beach", "Panama City Beach"],
+  serviceAreas: approvedServiceMarkets.map((market) => market.label),
   tagline: "On Site. On Time.",
   quoteAnchor: "/contact#quote-form",
-  serviceRegion: "Destin to Panama City Beach",
+  serviceRegion,
   siteUrl: "https://www.prositedumpsters.com",
   description:
     "Fast, reliable roll-off dumpster delivery for homeowners, contractors, property managers, and businesses across Florida's Emerald Coast.",

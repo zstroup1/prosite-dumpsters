@@ -16,14 +16,14 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About ProSite Dumpsters"
         title="Local focus. Dependable service."
-        description="ProSite Dumpsters is positioned as a professional local operator serving the Emerald Coast corridor with communication, reliability, and clean equipment at the center of the experience."
+        description="ProSite Dumpsters provides roll-off dumpster rentals for homeowners, contractors, property managers, and businesses throughout Walton, Okaloosa, and Bay counties, subject to delivery availability."
       />
       <section className="section-space">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <SectionHeading
-            eyebrow="Brand position"
-            title="Premium but approachable"
-            description="This site avoids generic SaaS styling in favor of an industrial, coastal, and credible presentation that helps customers feel ready to request a dumpster quickly."
+            eyebrow="Your project, your rental"
+            title="Straightforward dumpster coordination"
+            description="Choose from 15-yard, 20-yard, and 30-yard dumpster options. Call or text with your location, debris type, and preferred rental period to discuss pricing and delivery."
           />
           <div className="space-y-4">
             {whyProsite.map((item) => (

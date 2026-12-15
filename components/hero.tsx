@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { priorityServiceAreaLabels } from "@/lib/service-areas";
 import { siteConfig, smsHref, telHref } from "@/lib/site";
 
 import { ButtonLink } from "./button-link";
@@ -27,8 +28,8 @@ export function Hero() {
             Need a Dumpster? Just Text Us.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-white/85">
-            Dumpster rental shouldn&apos;t be complicated. Text ProSite Dumpsters your location and
-            what you need, and we&apos;ll get your delivery scheduled fast.
+            Roll-off dumpster rentals for Freeport, Santa Rosa Beach, and Walton County.
+            Text ProSite your project address and rental needs to confirm delivery availability.
           </p>
           <div className="mt-7 flex flex-col gap-4 sm:flex-row">
             <ButtonLink href={smsHref()} className="min-h-14 px-7 text-base">
@@ -47,7 +48,7 @@ export function Hero() {
             Prefer to text from your phone? Text us at {siteConfig.phoneDisplay}
           </p>
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.16em] text-white/75 lg:whitespace-nowrap lg:text-[0.625rem] lg:tracking-[0.08em] xl:text-[0.7rem] xl:tracking-[0.1em]">
-            Serving {siteConfig.serviceAreas.join(" • ")}
+            Serving {priorityServiceAreaLabels.join(" • ")}
           </p>
           <p className="mt-3 text-sm font-semibold uppercase tracking-[0.24em] text-brand-green">
             {siteConfig.tagline}

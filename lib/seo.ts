@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { approvedAreaServed } from "./service-areas";
 import { siteConfig } from "./site";
 
 export { siteConfig } from "./site";
@@ -61,13 +62,7 @@ export function buildLocalBusinessJsonLd() {
     slogan: siteConfig.tagline,
     description: siteConfig.description,
     url: siteConfig.siteUrl,
-    areaServed: [
-      "Destin, FL",
-      "Miramar Beach, FL",
-      "Santa Rosa Beach, FL",
-      "30A, FL",
-      "Panama City Beach, FL",
-    ],
+    areaServed: approvedAreaServed,
     knowsAbout: [
       "Residential dumpster rental",
       "Construction dumpster rental",
@@ -77,10 +72,16 @@ export function buildLocalBusinessJsonLd() {
   };
 }
 
-export function buildServiceJsonLd(name: string, description: string, areaServed: string[]) {
+export function buildServiceJsonLd(
+  name: string,
+  description: string,
+  areaServed: readonly (string | { "@type": string; name: string })[],
+  path?: string,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    ...(path ? { "@id": `${absoluteUrl(path)}#service`, url: absoluteUrl(path) } : {}),
     name,
     serviceType: name,
     provider: {

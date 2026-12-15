@@ -1,28 +1,30 @@
+import { RentalServiceLinks } from "@/components/rental-service-links";
 import { AdditionalFees } from "@/components/additional-fees";
 import { ContractorCallout } from "@/components/contractor-callout";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { RentalOverviewCard } from "@/components/rental-overview-card";
 import { SectionHeading } from "@/components/section-heading";
-import { dumpsterRentalOptions, serviceAreas } from "@/data/site";
+import { dumpsterRentalOptions } from "@/data/site";
+import { approvedAreaServed } from "@/lib/service-areas";
 import { buildMetadata, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Dumpster Rentals Emerald Coast FL | ProSite Dumpsters",
   description:
-    "Roll-off dumpster rentals for residential, construction, and commercial projects from Destin to Panama City Beach.",
+    "Roll-off dumpster rentals for residential, construction, and commercial projects throughout Walton, Okaloosa, and Bay counties, subject to availability.",
   path: "/dumpster-rentals",
 });
 
 export default function DumpsterRentalsPage() {
   const title = "Dumpster Rentals Across the Emerald Coast";
   const description =
-    "ProSite Dumpsters provides 15-yard, 20-yard, and 30-yard dumpster rentals for home projects, job sites, and larger cleanups between Destin and Panama City Beach.";
+    "ProSite Dumpsters provides 15-yard, 20-yard, and 30-yard dumpster rentals for home projects, job sites, and larger cleanups throughout Walton, Okaloosa, and Bay counties, subject to delivery availability.";
 
   return (
     <>
       <JsonLd
-        data={buildServiceJsonLd(title, description, serviceAreas.map((area) => area.label))}
+        data={buildServiceJsonLd(title, description, approvedAreaServed)}
       />
       <PageHero
         eyebrow="Dumpster rental overview"
@@ -45,6 +47,7 @@ export default function DumpsterRentalsPage() {
       </section>
       <ContractorCallout />
       <AdditionalFees />
+      <RentalServiceLinks currentPath="/dumpster-rentals" />
     </>
   );
 }

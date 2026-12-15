@@ -1,3 +1,4 @@
+import { RentalServiceLinks } from "@/components/rental-service-links";
 import { ButtonLink } from "@/components/button-link";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
@@ -50,6 +51,7 @@ export default function ThirtyYardDumpsterPage() {
           </div>
         </div>
       </section>
+      <RentalServiceLinks currentPath="/dumpster-rentals/30-yard" />
     </>
   );
 }

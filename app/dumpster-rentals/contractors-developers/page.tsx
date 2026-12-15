@@ -1,3 +1,4 @@
+import { RentalServiceLinks } from "@/components/rental-service-links";
 import { ButtonLink } from "@/components/button-link";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
@@ -102,6 +103,7 @@ export default function ContractorsDevelopersPage() {
           </div>
         </div>
       </section>
+      <RentalServiceLinks currentPath="/dumpster-rentals/contractors-developers" />
     </>
   );
 }

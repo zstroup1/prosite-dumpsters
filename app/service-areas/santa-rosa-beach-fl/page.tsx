@@ -1,9 +1,9 @@
 import { JsonLd } from "@/components/json-ld";
 import { ServiceAreaTemplate } from "@/components/service-area-template";
-import { serviceAreas } from "@/data/site";
+import { buildAreaServed, getServiceArea } from "@/lib/service-areas";
 import { buildMetadata, buildServiceJsonLd } from "@/lib/seo";
 
-const area = serviceAreas[2];
+const area = getServiceArea("santa-rosa-beach-fl");
 
 export const metadata = buildMetadata({
   title: "Dumpster Rental Santa Rosa Beach FL | ProSite Dumpsters",
@@ -14,7 +14,7 @@ export const metadata = buildMetadata({
 export default function SantaRosaBeachPage() {
   return (
     <>
-      <JsonLd data={buildServiceJsonLd(area.title, area.description, [area.label])} />
+      <JsonLd data={buildServiceJsonLd(area.title, area.description, buildAreaServed([area.slug]), area.href)} />
       <ServiceAreaTemplate area={area} />
     </>
   );

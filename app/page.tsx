@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { CTASection } from "@/components/cta-section";
 import { DumpsterPricingCards } from "@/components/dumpster-pricing-cards";
 import { FAQ } from "@/components/faq";
@@ -16,7 +18,15 @@ import {
   valueProps,
   whyProsite,
 } from "@/data/site";
-import { buildServiceJsonLd } from "@/lib/seo";
+import { approvedAreaServed, coverageDescription } from "@/lib/service-areas";
+import { buildMetadata, buildServiceJsonLd } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Dumpster Rentals in Walton County & Northwest Florida | ProSite Dumpsters",
+  description:
+    "ProSite Dumpsters provides roll-off dumpster rentals for homeowners, contractors, and builders in Freeport, Santa Rosa Beach, Walton County, and surrounding Northwest Florida communities. Call or text 850-990-DUMP.",
+  path: "/",
+});
 
 export default function HomePage() {
   return (
@@ -25,7 +35,7 @@ export default function HomePage() {
         data={buildServiceJsonLd(
           "Dumpster Rental",
           "Roll-off dumpster rentals for residential, construction, and commercial projects across Florida's Emerald Coast.",
-          serviceAreas.map((area) => area.label),
+          approvedAreaServed,
         )}
       />
       <Hero />
@@ -75,8 +85,13 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Who we serve"
               title="Support for homes, jobsites, and business properties"
-              description="Different project types have different logistics, so the site speaks directly to the audiences most likely to book."
+              description="Rent a dumpster for your home, jobsite, rental property, or business. Share your project details so we can coordinate the right rental."
             />
+            <p className="mt-5 text-sm leading-7 text-brand-ink/80">
+              Explore <Link href="/residential-dumpster-rental" className="font-semibold underline">residential dumpster rentals</Link>,{" "}
+              <Link href="/construction-dumpster-rental" className="font-semibold underline">construction dumpster rentals</Link>, and{" "}
+              <Link href="/commercial-dumpster-rental" className="font-semibold underline">commercial dumpster rentals</Link> for your next project.
+            </p>
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {audiences.map((audience) => (
                 <ServiceCard key={audience} title={audience} />
@@ -87,7 +102,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Project types"
               title="Common reasons to rent a dumpster"
-              description="Examples stay broad and practical to avoid inventing project-specific company policies."
+              description="Plan debris removal for cleanouts, renovations, roofing, and construction. Tell us what you need to dispose of so we can discuss material restrictions before delivery."
             />
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {projectTypes.map((project) => (
@@ -103,12 +118,12 @@ export default function HomePage() {
         <div className="container-shell">
           <SectionHeading
             eyebrow="Serving Florida's Emerald Coast"
-            title="Coverage between Destin and Panama City Beach"
-            description="ProSite Dumpsters provides fast, reliable dumpster rental service across the Emerald Coast, with coverage from Destin to Panama City Beach and the communities in between."
+            title="Dumpster rentals in Walton County and Northwest Florida"
+            description={coverageDescription}
           />
           <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
             {serviceAreas.map((area) => (
-              <ServiceAreaCard key={area.href} area={area} showLink={false} />
+              <ServiceAreaCard key={area.href} area={area} />
             ))}
           </div>
         </div>
@@ -119,7 +134,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Why ProSite Dumpsters"
               title="Reliability and local knowledge first"
-              description="Positioning centers on dependable service, clear communication, and professional equipment rather than generic marketing language."
+              description="Coordinate your dumpster size, rental period, delivery location, and pickup with ProSite. Call, text, or request a quote to discuss your project."
             />
             <div className="mt-8 space-y-4">
               {whyProsite.map((item) => (
@@ -139,7 +154,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Frequently asked questions"
             title="Answers clients usually need before booking"
-            description="FAQ language stays neutral where operating policies have not been provided yet."
+            description="Compare dumpster sizes, rental periods, placement considerations, and service coverage before requesting your rental."
           />
           <FAQ items={faqs} />
         </div>

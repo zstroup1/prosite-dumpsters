@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import type { FAQItem } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ type FAQProps = {
 };
 
 export function FAQ({ items }: FAQProps) {
+  const id = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -22,6 +23,8 @@ export function FAQ({ items }: FAQProps) {
             <button
               type="button"
               className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              id={`${id}-question-${index}`}
+              aria-controls={`${id}-answer-${index}`}
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : index)}
             >
@@ -35,11 +38,14 @@ export function FAQ({ items }: FAQProps) {
                 +
               </span>
             </button>
-            {isOpen ? (
-              <div className="border-t border-brand-sand/80 px-6 py-5 text-sm leading-7 text-brand-ink/80">
-                {item.answer}
-              </div>
-            ) : null}
+            <div
+              id={`${id}-answer-${index}`}
+              aria-labelledby={`${id}-question-${index}`}
+              hidden={!isOpen}
+              className="border-t border-brand-sand/80 px-6 py-5 text-sm leading-7 text-brand-ink/80"
+            >
+              {item.answer}
+            </div>
           </article>
         );
       })}

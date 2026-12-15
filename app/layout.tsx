@@ -12,7 +12,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   ...buildMetadata({
-    title: "Dumpster Rental Destin to Panama City Beach | ProSite Dumpsters",
+    title: "Dumpster Rentals in Northwest Florida | ProSite Dumpsters",
     description: siteConfig.description,
     path: "/",
   }),
