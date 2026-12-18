@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 
 import { priorityServiceAreaLabels } from "@/lib/service-areas";
 import { siteConfig, smsHref, telHref } from "@/lib/site";
@@ -6,17 +6,10 @@ import { siteConfig, smsHref, telHref } from "@/lib/site";
 import { ButtonLink } from "./button-link";
 
 export function Hero() {
+  const { props: image } = getImageProps({ src: "/hero-image.webp", alt: "ProSite dumpster at a coastal home", width: 1448, height: 1086, sizes: "(min-width: 1024px) 50vw, 100vw", loading: "eager", fetchPriority: "high" });
   return (
     <section className="relative min-h-[calc(100svh-5rem)] overflow-hidden border-b border-white/15 bg-brand-navy text-white">
-      <div className="absolute inset-y-0 right-0 hidden w-[50%] lg:block">
-        <Image
-          src="/hero-image.png"
-          alt=""
-          fill
-          priority
-          sizes="50vw"
-          className="object-cover object-[68%_55%]"
-        />
+      <div className="absolute inset-y-0 right-0 z-[1] hidden w-[50%] lg:block">
         <div className="pointer-events-none absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-brand-navy via-brand-navy/70 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-navy/10 via-transparent to-brand-navy/[0.06]" />
       </div>
@@ -54,17 +47,11 @@ export function Hero() {
             {siteConfig.tagline}
           </p>
         </div>
-        <div className="relative left-1/2 aspect-[4/3] w-screen -translate-x-1/2 overflow-hidden lg:hidden">
-          <Image
-            src="/hero-image.png"
-            alt="ProSite dumpster at a coastal home"
-            width={1448}
-            height={1086}
-            priority
-            className="h-full w-full object-cover object-[68%_center]"
-          />
-        </div>
       </div>
+      {/* One responsive image request on either layout; eager loading preserves LCP priority. */}
+      <picture className="block aspect-[4/3] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 lg:aspect-auto">
+        <img {...image} alt={image.alt} className="h-full w-full object-cover object-[68%_center] lg:object-[68%_55%]" />
+      </picture>
     </section>
   );
 }

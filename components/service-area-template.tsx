@@ -1,9 +1,10 @@
-import { RentalServiceLinks } from "@/components/rental-service-links";
-import type { ServiceArea } from "@/data/site";
+import Link from "next/link";
 
-import { CTASection } from "./cta-section";
-import { DumpsterPricingCards } from "./dumpster-pricing-cards";
-import { PageHero } from "./page-hero";
+import type { ServiceArea } from "@/data/site";
+import { getLocalServiceContent } from "@/data/local-service-content";
+import { getCountyCommunities, serviceMarkets } from "@/lib/service-areas";
+
+import { LocalServiceLanding } from "./local-service-landing";
 import { SectionHeading } from "./section-heading";
 
 type ServiceAreaTemplateProps = {
@@ -11,52 +12,40 @@ type ServiceAreaTemplateProps = {
 };
 
 export function ServiceAreaTemplate({ area }: ServiceAreaTemplateProps) {
+  const content = getLocalServiceContent(area.slug);
+  const communities = serviceMarkets[area.slug].kind === "county" ? getCountyCommunities(area.slug) : [];
+
   return (
-    <>
-      <PageHero eyebrow="Local service area" title={area.title} description={area.description} />
-      <section className="section-space">
-        <div className="container-shell grid gap-10 lg:grid-cols-[1fr_0.85fr]">
-          <div>
-            <SectionHeading
-              eyebrow="Coverage"
-              title={`Projects in ${area.label}`}
-              description="ProSite Dumpsters focuses on practical scheduling, reliable delivery windows, and a simple rental experience for work in this local market."
-            />
-            <ul className="mt-8 space-y-4">
-              {area.highlights.map((highlight) => (
-                <li key={highlight} className="card-surface flex gap-4 p-5 text-sm leading-7 text-brand-ink/80">
-                  <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-green" />
-                  <span>{highlight}</span>
+    <LocalServiceLanding area={area} faqs={content.faqs}>
+      {communities.length > 0 ? (
+        <section className="section-space">
+          <div className="container-shell">
+            <SectionHeading eyebrow="Community rental information" title={`Explore ${area.label} service areas`} description="Find local rental guidance below. For another address in the county, contact ProSite to discuss delivery availability and site access." />
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {communities.map((market) => (
+                <li key={market.slug} className="card-surface px-5 py-4 text-sm font-semibold text-brand-navy">
+                  {"page" in market ? <Link href={`/service-areas/${market.slug}`} className="underline">Dumpster rentals in {market.label}</Link> : market.label}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="card-surface bg-brand-navy p-6 text-white">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-green">
-              Why local focus matters
-            </p>
-            <p className="mt-4 text-base leading-8 text-white/85">
-              Share your project address, debris type, and preferred dates. ProSite serves
-              Walton, Okaloosa, and Bay counties, subject to delivery availability and site access.
-              Delivery and pickup details are coordinated for your specific project.
-            </p>
+        </section>
+      ) : null}
+      {content.sections.map((section, index) => (
+        <section key={section.title} className={`section-space${index % 2 === 1 ? " bg-brand-mist" : ""}`}>
+          <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <SectionHeading eyebrow={section.eyebrow} title={section.title} />
+            <div>
+              <div className="space-y-5 text-base leading-8 text-brand-ink/80">
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+              <ul className="mt-6 space-y-3 text-sm font-semibold text-brand-navy">
+                {section.links.map((link) => <li key={link.href}><Link href={link.href} className="underline hover:text-brand-ink">{link.label}</Link></li>)}
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
-      <section className="section-space bg-brand-mist">
-        <div className="container-shell">
-          <SectionHeading
-            eyebrow="Size options"
-            title="Available dumpster pricing"
-            description="Compare current 15-yard and 20-yard rental durations, then text us to schedule."
-          />
-          <div className="mt-10">
-            <DumpsterPricingCards />
-          </div>
-        </div>
-      </section>
-      <CTASection />
-      <RentalServiceLinks currentPath={area.href} />
-    </>
+        </section>
+      ))}
+    </LocalServiceLanding>
   );
 }

@@ -1,3 +1,10 @@
+import { equipment } from "@/data/equipment";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EquipmentDetails } from "@/components/equipment-details";
+import { RentalContactOptions } from "@/components/rental-contact-options";
+import { JsonLd } from "@/components/json-ld";
+import { approvedAreaServed } from "@/lib/service-areas";
+import { buildServiceJsonLd } from "@/lib/seo";
 import { RentalServiceLinks } from "@/components/rental-service-links";
 import { DumpsterPricingCards } from "@/components/dumpster-pricing-cards";
 import { DumpsterPageHero } from "@/components/dumpster-page-hero";
@@ -10,16 +17,21 @@ export const metadata = buildMetadata({
   path: "/dumpster-rentals/15-yard",
 });
 
+const item = equipment["15-yard"];
+
 export default function FifteenYardDumpsterPage() {
   return (
     <>
+      <JsonLd data={buildServiceJsonLd("15 Yard Dumpster Rental", "15-yard dumpster rental coordination for Northwest Florida projects.", approvedAreaServed, "/dumpster-rentals/15-yard")} />
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Dumpster Rentals", href: "/dumpster-rentals" }, { label: "15 Yard", href: "/dumpster-rentals/15-yard" }]} />
       <DumpsterPageHero
         eyebrow="Dumpster rental"
         title="15 Yard Dumpster Rental"
-        description="A practical dumpster rental option for cleanouts, smaller renovations, and project debris across the Emerald Coast."
-        imageSrc="/prosite-15-dumpster.png?v=20260909"
+        description={item.description}
+        imageSrc={item.image!}
         imageAlt="ProSite 15 yard dumpster with dimensions"
       />
+      <RentalContactOptions />
       <section className="py-10 sm:py-12 lg:py-14">
         <div className="container-shell">
           <div>
@@ -35,6 +47,7 @@ export default function FifteenYardDumpsterPage() {
           </div>
         </div>
       </section>
+      <EquipmentDetails slug="15-yard" />
       <RentalServiceLinks currentPath="/dumpster-rentals/15-yard" />
     </>
   );

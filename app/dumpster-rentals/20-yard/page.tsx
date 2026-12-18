@@ -1,3 +1,10 @@
+import { equipment } from "@/data/equipment";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EquipmentDetails } from "@/components/equipment-details";
+import { RentalContactOptions } from "@/components/rental-contact-options";
+import { JsonLd } from "@/components/json-ld";
+import { approvedAreaServed } from "@/lib/service-areas";
+import { buildServiceJsonLd } from "@/lib/seo";
 import { RentalServiceLinks } from "@/components/rental-service-links";
 import { DumpsterPricingCards } from "@/components/dumpster-pricing-cards";
 import { DumpsterPageHero } from "@/components/dumpster-page-hero";
@@ -10,16 +17,21 @@ export const metadata = buildMetadata({
   path: "/dumpster-rentals/20-yard",
 });
 
+const item = equipment["20-yard"];
+
 export default function TwentyYardDumpsterPage() {
   return (
     <>
+      <JsonLd data={buildServiceJsonLd("20 Yard Dumpster Rental", "20-yard dumpster rental coordination for Northwest Florida projects.", approvedAreaServed, "/dumpster-rentals/20-yard")} />
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Dumpster Rentals", href: "/dumpster-rentals" }, { label: "20 Yard", href: "/dumpster-rentals/20-yard" }]} />
       <DumpsterPageHero
         eyebrow="Dumpster rental"
         title="20 Yard Dumpster Rental"
-        description="A larger dumpster rental option for cleanouts, roofing, remodeling, and construction debris across the Emerald Coast."
-        imageSrc="/prosite-20-dumpster.png"
+        description={item.description}
+        imageSrc={item.image!}
         imageAlt="ProSite 20 yard dumpster with dimensions"
       />
+      <RentalContactOptions />
       <section className="py-10 sm:py-12 lg:py-14">
         <div className="container-shell">
           <div>
@@ -35,6 +47,7 @@ export default function TwentyYardDumpsterPage() {
           </div>
         </div>
       </section>
+      <EquipmentDetails slug="20-yard" />
       <RentalServiceLinks currentPath="/dumpster-rentals/20-yard" />
     </>
   );

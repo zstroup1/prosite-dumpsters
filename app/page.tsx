@@ -1,5 +1,9 @@
+import { CustomerReviews } from "@/components/customer-reviews";
+import { ProjectShowcase } from "@/components/project-showcase";
 import Link from "next/link";
 
+import { ButtonLink } from "@/components/button-link";
+import { junkRemovalQuoteHref } from "@/lib/junk-removal";
 import { CTASection } from "@/components/cta-section";
 import { DumpsterPricingCards } from "@/components/dumpster-pricing-cards";
 import { FAQ } from "@/components/faq";
@@ -14,11 +18,10 @@ import {
   audiences,
   faqs,
   projectTypes,
-  serviceAreas,
   valueProps,
   whyProsite,
 } from "@/data/site";
-import { approvedAreaServed, coverageDescription } from "@/lib/service-areas";
+import { approvedAreaServed, coverageDescription, featuredServiceAreas } from "@/lib/service-areas";
 import { buildMetadata, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -77,6 +80,7 @@ export default function HomePage() {
           <div className="mt-10">
             <DumpsterPricingCards />
           </div>
+          <p className="mt-6 text-sm leading-7 text-brand-ink/80">Not sure which container fits? <Link href="/dumpster-rentals/size-guide" className="font-semibold text-brand-navy underline">Compare sizes, dimensions, and rental options in our dumpster size guide.</Link></p>
         </div>
       </section>
       <section className="section-space bg-brand-mist">
@@ -114,6 +118,18 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <section className="section-space bg-brand-mist">
+        <div className="container-shell grid gap-10 lg:grid-cols-2 lg:items-center">
+          <SectionHeading eyebrow="Another way to clear the space" title="Need help loading and hauling?" description="Choose a dumpster rental to load materials yourself, or request a junk removal quote for loading and hauling approved unwanted materials." />
+          <div>
+            <p className="text-base leading-8 text-brand-ink/80">Professional interior and exterior junk removal for homes, vacation rentals, contractors, and businesses. Text photos of the items and their location so ProSite can evaluate the work and provide an individual quote before scheduling.</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ButtonLink href="/junk-removal">Explore Junk Removal</ButtonLink>
+              <ButtonLink href={junkRemovalQuoteHref} variant="secondary">Request a Removal Quote</ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
       <section className="section-space">
         <div className="container-shell">
           <SectionHeading
@@ -122,7 +138,7 @@ export default function HomePage() {
             description={coverageDescription}
           />
           <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
-            {serviceAreas.map((area) => (
+            {featuredServiceAreas.map((area) => (
               <ServiceAreaCard key={area.href} area={area} />
             ))}
           </div>
@@ -148,6 +164,8 @@ export default function HomePage() {
           <QuoteForm />
         </div>
       </section>
+      <ProjectShowcase />
+      <CustomerReviews />
       <CTASection />
       <section className="section-space">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">

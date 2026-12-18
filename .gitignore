@@ -1,8 +1,43 @@
-node_modules
-.next
-.vercel
-.env
-.env.local
-.env.*.local
-tsconfig.tsbuildinfo
+# Dependencies, framework output and hosting state
+node_modules/
+.next/
+.vercel/
+
+# Environment values; only an intentionally sanitized example may be tracked
+.env*
+!.env.example
+
+# TypeScript/tool caches, OS files and package-manager logs
+*.tsbuildinfo
 .DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Scratch files and local tool output (not application/public assets)
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+/tmp/
+/temp/
+/.artifacts/
+/artifacts/
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Browser captures and generated measurement output
+/screenshots/
+/browser-screenshots/
+/docs/screenshots/
+/docs/performance/
+/lighthouse-report*
+/lighthouse-results/
+/performance-results/
+/screenshot*.png
+/screenshot*.jpg
+/screenshot*.webp

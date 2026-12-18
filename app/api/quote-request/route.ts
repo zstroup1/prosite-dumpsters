@@ -1,133 +1,44 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-import { quoteFormOptions } from "@/data/site";
-
-type QuoteRequest = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  projectAddress: string;
-  city: string;
-  zipCode: string;
-  projectType: string;
-  dumpsterSize: string;
-  preferredDeliveryDate: string;
-  rentalTimeframe: string;
-  projectDetails: string;
-};
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const datePattern = /^\d{4}-\d{2}-\d{2}$/;
-
-function readRequiredString(value: unknown, maxLength: number) {
-  if (typeof value !== "string") return null;
-
-  const trimmed = value.trim();
-  return trimmed && trimmed.length <= maxLength ? trimmed : null;
-}
-
-function isValidDate(value: string) {
-  if (!datePattern.test(value)) return false;
-
-  const date = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
-}
-
-function parseQuoteRequest(payload: unknown): QuoteRequest | null {
-  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
-
-  const form = payload as Record<string, unknown>;
-  const firstName = readRequiredString(form.firstName, 100);
-  const lastName = readRequiredString(form.lastName, 100);
-  const phone = readRequiredString(form.phone, 32);
-  const email = readRequiredString(form.email, 254);
-  const projectAddress = readRequiredString(form.projectAddress, 200);
-  const city = readRequiredString(form.city, 100);
-  const zipCode = readRequiredString(form.zipCode, 5);
-  const projectType = readRequiredString(form.projectType, 100);
-  const dumpsterSize = readRequiredString(form.dumpsterSize, 40);
-  const preferredDeliveryDate = readRequiredString(form.preferredDeliveryDate, 10);
-  const rentalTimeframe = readRequiredString(form.rentalTimeframe, 50);
-  const projectDetails = readRequiredString(form.projectDetails, 4_000);
-
-  const phoneDigits = phone?.replace(/\D/g, "") ?? "";
-
-  if (
-    !firstName ||
-    !lastName ||
-    !phone ||
-    phoneDigits.length < 10 ||
-    phoneDigits.length > 15 ||
-    !email ||
-    !emailPattern.test(email) ||
-    !projectAddress ||
-    !city ||
-    !zipCode ||
-    !/^\d{5}$/.test(zipCode) ||
-    !projectType ||
-    !quoteFormOptions.projectTypes.includes(projectType) ||
-    !dumpsterSize ||
-    !quoteFormOptions.dumpsterSizes.includes(dumpsterSize) ||
-    !preferredDeliveryDate ||
-    !isValidDate(preferredDeliveryDate) ||
-    !rentalTimeframe ||
-    !quoteFormOptions.timeframes.includes(rentalTimeframe) ||
-    !projectDetails
-  ) {
-    return null;
-  }
-
-  return {
-    firstName,
-    lastName,
-    phone,
-    email,
-    projectAddress,
-    city,
-    zipCode,
-    projectType,
-    dumpsterSize,
-    preferredDeliveryDate,
-    rentalTimeframe,
-    projectDetails,
-  };
-}
-
-function formatQuoteRequest(quote: QuoteRequest) {
-  return [
-    "New ProSite Dumpsters quote request",
-    "",
-    `Name: ${quote.firstName} ${quote.lastName}`,
-    `Phone: ${quote.phone}`,
-    `Email: ${quote.email}`,
-    `Project address: ${quote.projectAddress}`,
-    `City: ${quote.city}`,
-    `ZIP code: ${quote.zipCode}`,
-    `Project type: ${quote.projectType}`,
-    `Dumpster size: ${quote.dumpsterSize}`,
-    `Preferred delivery date: ${quote.preferredDeliveryDate}`,
-    `Rental timeframe: ${quote.rentalTimeframe}`,
-    "",
-    "Project details:",
-    quote.projectDetails,
-  ].join("\n");
-}
+import { formatQuoteRequest, parseQuoteRequest } from "@/lib/quote-request";
 
 export async function POST(request: Request) {
+  const respond = (body: object, status: number) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  const origin = request.headers.get("origin");
+  if (request.headers.get("sec-fetch-site") === "cross-site" || (origin && origin !== new URL(request.url).origin)) return respond({ error: "Invalid request origin." }, 403);
+  const contentType = request.headers.get("content-type");
+  if (contentType && contentType.split(";")[0].trim().toLowerCase() !== "application/json") return respond({ error: "JSON is required." }, 415);
+  const length = request.headers.get("content-length");
+  if (length && (!/^\d+$/.test(length) || Number(length) > 65536)) return respond({ error: "Invalid request size." }, /^\d+$/.test(length) ? 413 : 400);
+  const key = request.headers.get("idempotency-key");
+  if (key && !/^[A-Za-z0-9_-]{16,80}$/.test(key)) return respond({ error: "Invalid request key." }, 400);
   let payload: unknown;
 
   try {
-    payload = await request.json();
+    const reader = request.body?.getReader();
+    if (!reader) return respond({ error: "Invalid request." }, 400);
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 65536) { await reader.cancel(); return respond({ error: "Request is too large." }, 413); }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    payload = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return respond({ error: "Invalid request." }, 400);
   }
 
   const quote = parseQuoteRequest(payload);
 
   if (!quote) {
-    return NextResponse.json({ error: "Please provide valid quote request details." }, { status: 400 });
+    return respond({ error: "Please provide valid quote request details." }, 400);
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -135,27 +46,27 @@ export async function POST(request: Request) {
 
   if (!apiKey || !from) {
     console.error("Quote request email is not configured.");
-    return NextResponse.json({ error: "Email delivery is unavailable." }, { status: 503 });
+    return respond({ error: "Email delivery is unavailable." }, 503);
   }
 
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
       from,
-      to: ["services@prositedumpsters.com"],
-      replyTo: quote.email,
-      subject: `New Quote Request - ${quote.firstName} ${quote.lastName}`,
+      to: ["zach@prositedumpsters.com"],
+      ...(quote.email ? { replyTo: quote.email } : {}),
+      subject: `New Quote Request - ${quote.service} - ${[quote.firstName, quote.lastName].filter(Boolean).join(" ")}`,
       text: formatQuoteRequest(quote),
-    });
+    }, key ? { idempotencyKey: `prosite-quote-${key}` } : undefined);
 
     if (error) {
-      console.error("Resend could not send quote request email.", error);
-      return NextResponse.json({ error: "Email delivery failed." }, { status: 502 });
+      console.error("Resend could not send quote request email.");
+      return respond({ error: "Email delivery failed." }, 502);
     }
-  } catch (error) {
-    console.error("Quote request email delivery failed.", error);
-    return NextResponse.json({ error: "Email delivery failed." }, { status: 502 });
+  } catch {
+    console.error("Quote request email delivery failed.");
+    return respond({ error: "Email delivery failed." }, 502);
   }
 
-  return NextResponse.json({ ok: true });
+  return respond({ ok: true }, 200);
 }

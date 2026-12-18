@@ -1,3 +1,9 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EquipmentDetails } from "@/components/equipment-details";
+import { RentalContactOptions } from "@/components/rental-contact-options";
+import { JsonLd } from "@/components/json-ld";
+import { approvedAreaServed } from "@/lib/service-areas";
+import { buildServiceJsonLd } from "@/lib/seo";
 import { RentalServiceLinks } from "@/components/rental-service-links";
 import { ButtonLink } from "@/components/button-link";
 import { PageHero } from "@/components/page-hero";
@@ -17,17 +23,19 @@ const projectUses = ["Large cleanouts", "Construction projects", "Contractor-led
 export default function ThirtyYardDumpsterPage() {
   return (
     <>
+      <JsonLd data={buildServiceJsonLd("30 Yard Dumpster Rental", "30-yard dumpster rental coordination for Northwest Florida projects.", approvedAreaServed, "/dumpster-rentals/30-yard")} />
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Dumpster Rentals", href: "/dumpster-rentals" }, { label: "30 Yard", href: "/dumpster-rentals/30-yard" }]} />
       <PageHero
         eyebrow="Larger project rentals"
         title="30 Yard Dumpster"
         description="A larger dumpster option for coordinated cleanouts, construction work, and contractor-led projects across the Emerald Coast."
       />
+      <RentalContactOptions />
       <section className="section-space">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <div className="flex min-h-64 items-center justify-center rounded-md border border-dashed border-brand-sand bg-brand-mist p-8 text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-ink/60">
-              Equipment photo coming soon
-            </p>
+          <div className="rounded-md border border-brand-sand bg-brand-navy p-8 text-white shadow-card">
+            <h2 className="font-heading text-3xl uppercase">Plan the larger cleanup</h2>
+            <p className="mt-5 leading-8">Send your location, materials, expected project duration, and access details. We will confirm the equipment, terms, quote, and availability for your request.</p>
           </div>
           <div>
             <SectionHeading
@@ -51,6 +59,7 @@ export default function ThirtyYardDumpsterPage() {
           </div>
         </div>
       </section>
+      <EquipmentDetails slug="30-yard" />
       <RentalServiceLinks currentPath="/dumpster-rentals/30-yard" />
     </>
   );

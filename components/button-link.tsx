@@ -8,6 +8,7 @@ type ButtonLinkProps = {
   children: ReactNode;
   variant?: "primary" | "secondary" | "ghost";
   className?: string;
+  contractorInquiry?: boolean;
 };
 
 const variantClasses = {
@@ -24,10 +25,12 @@ export function ButtonLink({
   children,
   variant = "primary",
   className,
+  contractorInquiry,
 }: ButtonLinkProps) {
   return (
     <Link
       href={href}
+      data-contractor-inquiry={contractorInquiry ? "true" : undefined}
       className={cn(
         "inline-flex min-h-11 items-center justify-center rounded-md px-5 py-3 text-sm font-semibold tracking-wide shadow-sm ring-2 ring-transparent",
         variantClasses[variant],

@@ -20,6 +20,7 @@ export function RentalServiceLinks({ currentPath }: { currentPath?: string }) {
       <div className="container-shell">
         <h2 className="font-heading text-3xl uppercase tracking-[0.05em] text-brand-navy">Explore rental options and service areas</h2>
         <p className="mt-4 text-sm leading-7 text-brand-ink/80">Compare dumpster sizes and find service information for your project and location.</p>
+        <p className="mt-4 text-sm leading-7 text-brand-ink/80">Need assistance loading and hauling unwanted materials? Compare <Link href="/junk-removal" className="font-semibold underline">junk removal and dumpster rental</Link> before requesting your service.</p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {links.filter((link) => link.href !== currentPath).map((link) => (
             <li key={link.href}>

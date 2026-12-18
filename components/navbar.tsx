@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { navItems } from "@/data/site";
-import { siteConfig, smsHref } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 
-import { ButtonLink } from "./button-link";
+import { ServiceSmsLink } from "./service-sms-link";
 import { DesktopRentalsMenu } from "./desktop-rentals-menu";
 import { MobileNav } from "./mobile-nav";
 
@@ -14,37 +14,38 @@ export function Navbar() {
       <div className="container-shell relative flex min-h-20 items-center justify-between gap-4">
         <Link href="/" className="inline-flex shrink-0" aria-label={siteConfig.businessName}>
           <Image
-            src="/prosite-dumpsters-logo.png"
+            src="/logo-display.webp"
             alt={`${siteConfig.businessName} logo`}
-            width={1536}
-            height={1024}
-            priority
+            sizes="(min-width: 1024px) 120px, 96px"
+            width={120}
+            height={80}
+            loading="eager"
             className="h-16 w-auto object-contain lg:h-20"
           />
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-3 lg:flex xl:gap-4">
           <DesktopRentalsMenu />
           {navItems.slice(1).map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-brand-navy hover:text-brand-green"
+              className="whitespace-nowrap text-xs font-semibold text-brand-navy hover:text-brand-navy hover:underline xl:text-sm"
             >
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-3 lg:flex">
-          <div className="rounded-md border border-brand-sand px-4 py-2 text-right">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brand-ink/60">
-              Fastest scheduling option
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+          <div className="hidden rounded-md border border-brand-sand px-4 py-2 text-right xl:block">
+            <p className="whitespace-nowrap text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brand-ink/80">
+              Text to schedule
             </p>
             <p className="text-sm font-semibold text-brand-navy">Text {siteConfig.phoneDisplay}</p>
           </div>
-          <ButtonLink href={smsHref()}>
+          <ServiceSmsLink>
             <MessageIcon />
             <span className="ml-2">Text Us</span>
-          </ButtonLink>
+          </ServiceSmsLink>
         </div>
         <MobileNav />
       </div>

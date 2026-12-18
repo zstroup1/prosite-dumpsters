@@ -12,7 +12,7 @@ type RentalOverviewCardProps = {
 export function RentalOverviewCard({ option }: RentalOverviewCardProps) {
   return (
     <article className="card-surface flex h-full flex-col p-6">
-      <p className="text-sm font-semibold uppercase tracking-[0.22em] text-brand-green">Dumpster rental</p>
+      <p className="text-sm font-semibold uppercase tracking-[0.22em] text-brand-navy">Dumpster rental</p>
       <h2 className="mt-3 font-heading text-3xl uppercase tracking-[0.05em] text-brand-navy">
         {option.size}
       </h2>

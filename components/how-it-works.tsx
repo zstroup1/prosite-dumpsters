@@ -9,7 +9,7 @@ export function HowItWorks() {
       <div className="grid gap-6 lg:grid-cols-3">
         {howItWorksSteps.map((step, index) => (
           <article key={step.title} className="card-surface p-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-green">
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-navy">
               0{index + 1}
             </p>
             <h3 className="mt-3 font-heading text-3xl uppercase tracking-[0.05em] text-brand-navy">

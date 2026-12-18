@@ -29,7 +29,7 @@ export function FAQ({ items }: FAQProps) {
               onClick={() => setOpenIndex(isOpen ? null : index)}
             >
               <span className="font-semibold text-brand-navy">{item.question}</span>
-              <span
+              <span aria-hidden="true"
                 className={cn(
                   "text-2xl font-light text-brand-green transition-transform",
                   isOpen && "rotate-45",
@@ -39,6 +39,7 @@ export function FAQ({ items }: FAQProps) {
               </span>
             </button>
             <div
+              role="region"
               id={`${id}-answer-${index}`}
               aria-labelledby={`${id}-question-${index}`}
               hidden={!isOpen}

@@ -1,5 +1,7 @@
+import { approvedProjects } from "@/data/projects";
 import type { MetadataRoute } from "next";
 
+import { junkRemovalPages } from "@/data/junk-removal";
 import { serviceAreas } from "@/data/site";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -10,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/dumpster-rentals/15-yard",
     "/dumpster-rentals/20-yard",
     "/dumpster-rentals/30-yard",
+    "/dumpster-rentals/size-guide",
     "/dumpster-rentals/contractors-developers",
     "/residential-dumpster-rental",
     "/construction-dumpster-rental",
@@ -19,7 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/privacy-policy",
     "/terms-of-service",
+    ...(approvedProjects.length ? ["/projects", ...approvedProjects.map((project) => `/projects/${project.slug}`)] : []),
     ...serviceAreas.map((area) => area.href),
+    ...Object.values(junkRemovalPages).map((page) => page.path),
   ];
 
   return pages.map((path) => ({

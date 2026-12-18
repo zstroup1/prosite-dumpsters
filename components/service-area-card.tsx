@@ -10,7 +10,7 @@ type ServiceAreaCardProps = {
 export function ServiceAreaCard({ area, showLink = true }: ServiceAreaCardProps) {
   return (
     <article className="card-surface flex h-full flex-col p-6">
-      <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-green">
+      <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-navy">
         Service area
       </p>
       <h3 className="mt-3 font-heading text-3xl uppercase tracking-[0.05em] text-brand-navy">
@@ -28,7 +28,7 @@ export function ServiceAreaCard({ area, showLink = true }: ServiceAreaCardProps)
       {showLink ? (
         <Link
           href={area.href}
-          className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-brand-navy hover:text-brand-green"
+          className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-brand-navy hover:text-brand-navy"
         >
           Explore {area.label}
         </Link>

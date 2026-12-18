@@ -33,6 +33,7 @@ export function DumpsterPageHero({
             alt={imageAlt}
             width={1536}
             height={1024}
+            sizes="(min-width: 1024px) 480px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
             priority
             className="block h-auto w-auto max-w-full rounded-sm border-[3px] border-brand-navy object-contain shadow-[0_12px_30px_rgba(15,39,68,0.14)] lg:max-h-[20rem]"
           />

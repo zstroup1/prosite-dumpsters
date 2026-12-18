@@ -1,8 +1,9 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { FAQItem } from "@/data/site";
 import type { ServiceArea } from "@/lib/service-areas";
-import { buildAreaServed } from "@/lib/service-areas";
+import { buildAreaServed, getServiceArea } from "@/lib/service-areas";
 import { buildServiceJsonLd } from "@/lib/seo";
 import { siteConfig, smsHref, telHref } from "@/lib/site";
 
@@ -27,6 +28,7 @@ export function LocalServiceLanding({ area, children, faqs }: {
       <Breadcrumbs items={[
         { label: "Home", href: "/" },
         { label: "Service Areas", href: "/service-areas" },
+        ...(area.countySlug ? [{ label: getServiceArea(area.countySlug).label, href: getServiceArea(area.countySlug).href }] : []),
         { label: area.label, href: area.href },
       ]} />
       <PageHero eyebrow="Local dumpster rentals" title={area.title} description={area.description} />
@@ -35,6 +37,11 @@ export function LocalServiceLanding({ area, children, faqs }: {
         <ButtonLink href={telHref()} variant="secondary">Call {siteConfig.phoneDisplay}</ButtonLink>
         <ButtonLink href={siteConfig.quoteAnchor} variant="secondary">Request a Dumpster Quote</ButtonLink>
       </div>
+      {area.countySlug ? (
+        <p className="container-shell pb-6 text-sm leading-7 text-brand-ink/80">
+          Explore <Link href={getServiceArea(area.countySlug).href} className="font-semibold underline">dumpster rental coverage in {getServiceArea(area.countySlug).label}</Link> for other project locations. Availability is confirmed for each address.
+        </p>
+      ) : null}
       {children}
       <section className="section-space bg-brand-mist">
         <div className="container-shell">

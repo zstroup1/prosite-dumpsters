@@ -32,10 +32,10 @@ export function buildMetadata({ title, description, path }: MetadataInput): Meta
       siteName: siteConfig.businessName,
       images: [
         {
-          url: absoluteUrl("/og-default.svg"),
+          url: absoluteUrl("/og-default.jpg"),
           width: 1200,
           height: 630,
-          alt: `${siteConfig.businessName} preview`,
+          alt: `${siteConfig.businessName}: dumpster rentals and junk removal in Northwest Florida`,
         },
       ],
     },
@@ -43,7 +43,7 @@ export function buildMetadata({ title, description, path }: MetadataInput): Meta
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl("/og-default.svg")],
+      images: [absoluteUrl("/og-default.jpg")],
     },
   };
 }
@@ -68,6 +68,7 @@ export function buildLocalBusinessJsonLd() {
       "Construction dumpster rental",
       "Commercial dumpster rental",
       "Roll-off dumpsters",
+      "Junk removal",
     ],
   };
 }

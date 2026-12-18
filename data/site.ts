@@ -26,6 +26,7 @@ export type FAQItem = {
 
 export const navItems: NavItem[] = [
   { href: "/dumpster-rentals", label: "Dumpster Rentals" },
+  { href: "/junk-removal", label: "Junk Removal" },
   { href: "/service-areas", label: "Service Areas" },
   { href: "/residential-dumpster-rental", label: "Residential" },
   { href: "/construction-dumpster-rental", label: "Construction" },
@@ -38,6 +39,7 @@ export const dumpsterRentalNavItems: NavItem[] = [
   { href: "/dumpster-rentals/20-yard", label: "20 Yard Dumpster" },
   { href: "/dumpster-rentals/30-yard", label: "30 Yard Dumpster" },
   { href: "/dumpster-rentals/contractors-developers", label: "Contractors & Developers" },
+  { href: "/dumpster-rentals/size-guide", label: "Dumpster Size Guide" },
 ];
 
 export const dumpsterRentalOptions = [

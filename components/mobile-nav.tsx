@@ -1,20 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { dumpsterRentalNavItems, navItems } from "@/data/site";
-import { smsHref } from "@/lib/site";
 
-import { ButtonLink } from "./button-link";
+import { ServiceSmsLink } from "./service-sms-link";
 
 export function MobileNav() {
+  const toggle = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isRentalsOpen, setIsRentalsOpen] = useState(false);
 
   return (
-    <div className="lg:hidden">
+    <div className="lg:hidden" onKeyDown={(event) => { if (event.key === "Escape") { setIsOpen(false); toggle.current?.focus(); } }}>
       <button
+        ref={toggle}
         type="button"
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
@@ -23,10 +24,11 @@ export function MobileNav() {
       >
         Menu
       </button>
-      {isOpen ? (
+      {(
         <div
+          hidden={!isOpen}
           id="mobile-menu"
-          className="absolute inset-x-4 top-full mt-3 rounded-md border border-brand-sand bg-white p-5 shadow-card"
+          className="absolute inset-x-4 top-full mt-3 max-h-[calc(100dvh-12rem)] overflow-y-auto rounded-md border border-brand-sand bg-white p-5 shadow-card"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-3">
             <div className="rounded-sm">
@@ -51,8 +53,8 @@ export function MobileNav() {
                   </svg>
                 </button>
               </div>
-              {isRentalsOpen ? (
-                <div id="mobile-dumpster-rentals-menu" className="ml-3 border-l border-brand-sand pl-3">
+              {(
+                <div hidden={!isRentalsOpen} id="mobile-dumpster-rentals-menu" className="ml-3 border-l border-brand-sand pl-3">
                   {dumpsterRentalNavItems.map((item) => (
                     <Link
                       key={item.href}
@@ -64,7 +66,7 @@ export function MobileNav() {
                     </Link>
                   ))}
                 </div>
-              ) : null}
+              )}
             </div>
             {navItems.slice(1).map((item) => (
               <Link
@@ -76,12 +78,12 @@ export function MobileNav() {
                 {item.label}
               </Link>
             ))}
-            <ButtonLink href={smsHref()} className="mt-2 w-full" variant="primary">
+            <ServiceSmsLink className="mt-2 w-full">
               Text Us
-            </ButtonLink>
+            </ServiceSmsLink>
           </nav>
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
